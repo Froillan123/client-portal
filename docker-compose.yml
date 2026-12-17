@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/portal.db
+      JWT_SECRET: dev-secret-change-in-production-32bytes
+      CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - sqlite_data:/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  sqlite_data:
